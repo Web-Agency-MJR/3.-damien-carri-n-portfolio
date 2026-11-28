@@ -144,7 +144,7 @@ export function Footer() {
         <div>
           <p className="font-display text-sm tracking-[0.28em] uppercase">Damien Carrión</p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Atelier y portfolio del artista Damien Carrión (Burdeos, 1967): pintura matérica,
+            Atelier y portfolio del artista Damien Carrión (Burdeos, 1967): pintura,
             escultura simbólica y dorado tradicional. Obra, currículum y consultas desde Andalucía,
             España.
           </p>
