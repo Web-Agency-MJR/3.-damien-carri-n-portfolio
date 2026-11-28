@@ -58,7 +58,7 @@ export function Gallery({
 
       {active ? (
         active.groups.length > 0 ? (
-          <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2">
             {active.groups.map((group, i) => (
               <motion.div
                 key={group.id}
@@ -81,7 +81,7 @@ export function Gallery({
           </p>
         )
       ) : (
-        <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {summary.map((work, i) => (
             <motion.button
               key={work.id}

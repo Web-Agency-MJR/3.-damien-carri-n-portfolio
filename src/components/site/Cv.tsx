@@ -152,7 +152,7 @@ export function Cv() {
                     {group.entries.map((entry) => (
                       <li
                         key={entry}
-                        className="font-serif grid gap-1 py-3 text-base leading-relaxed sm:grid-cols-[1.25rem_1fr] sm:gap-4 sm:py-4 sm:text-lg"
+                        className="font-serif grid grid-cols-1 gap-1 py-3 text-base leading-relaxed sm:grid-cols-[1.25rem_1fr] sm:gap-4 sm:py-4 sm:text-lg"
                       >
                         <span className="text-xs tracking-[0.16em] text-gold sm:pt-2">—</span>
                         <span>{entry}</span>

@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowDown } from "lucide-react";
-import { ThemeToggle } from "./ThemeToggle";
 const heroSculpture = "/images/hero-sculpture.jpg";
 
 /** A fragment is a clipped window onto the same source image, offset while scattered. */
@@ -162,7 +161,6 @@ export function Hero({ onExplore }: { onExplore: () => void }) {
             >
               Presentación
             </a>
-            <ThemeToggle />
           </motion.div>
         </motion.div>
 

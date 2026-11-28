@@ -6,7 +6,7 @@ const portrait = "/foto-perfil-damien.webp";
 export function About() {
   return (
     <section id="sobre-mi" className="mx-auto max-w-7xl scroll-mt-32 px-6 py-16 sm:py-28">
-      <div className="grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+      <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <Reveal>
             <figure>
@@ -33,7 +33,7 @@ export function About() {
         <div>
           <Reveal>
             <p className="eyebrow">Sobre mí</p>
-            <h2 className="font-gallery mt-4 text-5xl leading-[1.2] font-semibold tracking-[-0.02em] sm:text-7xl">
+            <h2 className="font-gallery mt-4 text-4xl leading-[1.2] font-semibold tracking-[-0.02em] break-words min-[390px]:text-5xl sm:text-7xl">
               Comprometido con la Forma de los Sentimientos en el Espacio…
             </h2>
             <div className="gold-rule mt-8 h-px w-24" />

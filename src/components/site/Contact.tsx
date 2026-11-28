@@ -58,7 +58,7 @@ export function Contact({ subject, onSubjectChange }: { subject: string; onSubje
   return (
     <section id="contacto" className="relative overflow-hidden border-t border-border scroll-mt-32">
 
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-[0.9fr_1fr] lg:gap-24 sm:py-28">
+      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-14 px-6 py-20 lg:grid-cols-[0.9fr_1fr] lg:gap-24 sm:py-28">
         <Reveal>
           <p className="eyebrow">Contacto</p>
           <h2 className="font-gallery mt-4 text-4xl leading-[1.2] font-semibold tracking-[-0.02em] sm:text-6xl">
@@ -109,7 +109,7 @@ export function Contact({ subject, onSubjectChange }: { subject: string; onSubje
             </div>
 
             <div className="mt-8 space-y-7">
-              <div className="grid gap-7 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
                 <div>
                   <label htmlFor="nombre" className="eyebrow">
                     Nombre

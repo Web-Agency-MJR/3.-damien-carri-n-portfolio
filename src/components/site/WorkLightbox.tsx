@@ -54,7 +54,7 @@ export function WorkLightbox({
     <Dialog open={!!work} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[94svh] w-[96vw] max-w-6xl gap-0 overflow-y-auto rounded-sm border-border bg-background p-0 sm:max-w-6xl">
         {work && (
-          <div className="grid lg:grid-cols-[1.4fr_1fr]">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr]">
             <div
               className="relative flex items-center justify-center overflow-hidden bg-secondary p-4 sm:p-8"
               onTouchStart={(e) => (touchX.current = e.touches[0]?.clientX ?? null)}

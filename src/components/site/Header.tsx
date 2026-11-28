@@ -3,6 +3,7 @@ import { Menu } from "lucide-react";
 import { motion } from "motion/react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./ThemeToggle";
 
 export type NavTarget = {
   label: string;
@@ -47,18 +48,18 @@ export function Header({ onNavigate }: { onNavigate: (item: NavTarget) => void }
     >
       <nav
         className={cn(
-          "glass-bar mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full py-2.5 pl-6 pr-2.5 whitespace-nowrap transition-shadow duration-500",
+          "glass-bar mx-auto flex max-w-6xl items-center justify-between gap-3 sm:gap-4 rounded-full py-2.5 pl-5 pr-2.5 whitespace-nowrap sm:pl-6 transition-shadow duration-500",
           scrolled && "shadow-[0_14px_40px_-24px_oklch(0_0_0/0.6)]",
         )}
       >
         <button
           onClick={() => go({ label: "Home", section: "inicio" })}
-          className="font-display shrink-0 text-sm tracking-[0.28em] whitespace-nowrap uppercase transition-opacity hover:opacity-60"
+          className="font-display shrink-0 text-xs tracking-[0.2em] whitespace-nowrap uppercase sm:text-sm sm:tracking-[0.28em] transition-opacity hover:opacity-60"
         >
           Damien Carrión
         </button>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center lg:flex xl:gap-1">
           {navItems.map((item) => (
             <li key={item.label}>
               {item.href ? (
@@ -66,14 +67,14 @@ export function Header({ onNavigate }: { onNavigate: (item: NavTarget) => void }
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative block shrink-0 rounded-full px-2.5 py-2 text-[0.76rem] whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
+                  className="relative block shrink-0 rounded-full px-2 py-2 text-[0.76rem] xl:px-2.5 whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {item.label}
                 </a>
               ) : (
                 <button
                   onClick={() => go(item)}
-                  className="relative shrink-0 rounded-full px-2.5 py-2 text-[0.76rem] whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
+                  className="relative shrink-0 rounded-full px-2 py-2 text-[0.76rem] xl:px-2.5 whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {item.label}
                 </button>
@@ -89,6 +90,8 @@ export function Header({ onNavigate }: { onNavigate: (item: NavTarget) => void }
           >
             Contacto
           </button>
+
+          <ThemeToggle className="size-10 border-border hover:bg-secondary hover:text-foreground" />
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
