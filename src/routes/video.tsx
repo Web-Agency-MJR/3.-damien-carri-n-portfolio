@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { saveConsent, useConsent } from "@/lib/consent";
 
 const title = "Producciones PUNTO ART Presenta — Damien Carrión";
 const description =
@@ -98,16 +99,58 @@ function VideoPage() {
           transition={{ delay: reduceMotion ? 0 : 0.65, duration: reduceMotion ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 aspect-video w-full max-w-5xl overflow-hidden rounded-sm border border-cinema-foreground/10 bg-cinema shadow-[0_0_50px_color-mix(in_oklab,var(--cinema-foreground)_5%,transparent)]"
         >
-          <iframe
-            src="https://www.youtube.com/embed/VKpKD18FWR8"
-            title="Producciones PUNTO ART Presenta"
-            className="size-full border-0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
+          <ConsentGatedVideo />
         </motion.div>
       </section>
     </main>
+  );
+}
+const YOUTUBE_VIDEO_ID = "VKpKD18FWR8";
+
+/**
+ * El reproductor de YouTube instala cookies de Google, así que solo se carga con
+ * consentimiento de «contenido embebido» (política de cookies, apartado 4). Sin él
+ * se muestra un aviso con la opción de activarlo o de abrir el vídeo en YouTube.
+ */
+function ConsentGatedVideo() {
+  const consent = useConsent();
+
+  if (consent.embeds) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}`}
+        title="Producciones PUNTO ART Presenta"
+        className="size-full border-0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+    );
+  }
+
+  return (
+    <div className="flex size-full flex-col items-center justify-center gap-5 px-6 text-center">
+      <p className="max-w-md font-serif text-base leading-relaxed text-cinema-foreground/75 sm:text-lg">
+        Este vídeo se reproduce desde YouTube, que puede instalar sus propias cookies. Para
+        verlo aquí necesitas permitir el contenido embebido.
+      </p>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={() => saveConsent({ ...consent, embeds: true })}
+          className="rounded-full bg-cinema-foreground px-5 py-2.5 text-xs tracking-[0.18em] text-cinema uppercase transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cinema-foreground"
+        >
+          Permitir y ver el vídeo
+        </button>
+        <a
+          href={`https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-full border border-cinema-foreground/30 px-5 py-2.5 text-xs tracking-[0.18em] uppercase transition-colors hover:border-cinema-foreground/70"
+        >
+          Abrir en YouTube
+        </a>
+      </div>
+    </div>
   );
 }

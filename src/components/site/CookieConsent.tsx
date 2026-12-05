@@ -12,12 +12,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-const KEY = "dc-cookie-consent";
+import { DEFAULT_CONSENT, readConsent, saveConsent, type ConsentPrefs } from "@/lib/consent";
+
 export const OPEN_COOKIE_PREFS = "dc:open-cookie-prefs";
 
-type Prefs = { necessary: true; analytics: boolean; embeds: boolean };
+type Prefs = ConsentPrefs;
 
-const DEFAULTS: Prefs = { necessary: true, analytics: false, embeds: false };
+const DEFAULTS: Prefs = DEFAULT_CONSENT;
 
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -25,24 +26,16 @@ export function CookieConsent() {
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(KEY);
-      if (raw) setPrefs({ ...DEFAULTS, ...JSON.parse(raw) });
-      else setVisible(true);
-    } catch {
-      setVisible(true);
-    }
+    const stored = readConsent();
+    if (stored) setPrefs(stored);
+    else setVisible(true);
     const openPrefs = () => setOpen(true);
     window.addEventListener(OPEN_COOKIE_PREFS, openPrefs);
     return () => window.removeEventListener(OPEN_COOKIE_PREFS, openPrefs);
   }, []);
 
   const save = (next: Prefs) => {
-    try {
-      window.localStorage.setItem(KEY, JSON.stringify(next));
-    } catch {
-      /* almacenamiento no disponible */
-    }
+    saveConsent(next);
     setPrefs(next);
     setVisible(false);
     setOpen(false);
